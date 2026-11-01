@@ -124,6 +124,16 @@ html[data-opening="1"] [data-site-header] {
   pointer-events: none;
 }
 
+/* Client-logo marquee: slide one full copy of the list, then repeat. */
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
 /* Masked line reveal — the site's signature text entrance. */
 .line-mask {
   display: block;

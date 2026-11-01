@@ -364,13 +364,20 @@ export const solutions = {
 export const work = {
   eyebrow: "Work",
   headline: "Brands who trusted us with the truth.",
+  /**
+   * `slug` is the logo's file name: put `kalpataru.png` (or .svg/.webp/.jpg)
+   * in /public/work and it is picked up everywhere automatically - see
+   * lib/client-logos.ts. No logo file = the brand name shows as a wordmark.
+   * `shape: "circle"` crops a logo that comes on its own coloured background
+   * (rather than white/transparent) to a clean circle.
+   */
   clients: [
-    { name: "Vega Beauty", logo: null },
-    { name: "Neurobroma", logo: null },
-    { name: "Viraj Profiles Limited", logo: null },
-    { name: "Kasturi Pakka", logo: null },
-    { name: "Kalpataru Homeopathy Clinic", logo: null },
-  ] as { name: string; logo: string | null }[],
+    { name: "Vega Beauty", slug: "vega" },
+    { name: "Neurobroma", slug: "neurobroma", shape: "circle" },
+    { name: "Viraj Profiles Limited", slug: "viraj" },
+    { name: "Kasturi Pakka", slug: "kasturi-pakka", shape: "circle" },
+    { name: "Kalpataru Homeopathy Clinic", slug: "kalpatru-homoeo-clinic" },
+  ],
   ctaLead: "Want to be the next name here?",
   cta: { label: "Contact Now", href: "/contact" },
 } as const;

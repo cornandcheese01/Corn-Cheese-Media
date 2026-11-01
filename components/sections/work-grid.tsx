@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 
+import { ClientLogo, type ClientBrand } from "@/components/ui/client-logo";
 import { EASE } from "@/components/ui/reveal";
 import { useReveal } from "@/components/ui/use-reveal";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,17 @@ import { cn } from "@/lib/utils";
  * No case studies, no results, no statistics — the PDF supplies none.
  */
 
-export type Client = { name: string; logo: string | null };
+export type Client = ClientBrand;
+
+/** The brand's name under its logo. Skipped when there is no logo yet - the name is already showing as the wordmark. */
+function Caption({ client }: { client: Client }) {
+  if (!client.logo) return null;
+  return (
+    <span className="relative mt-4 block max-w-[16rem] text-center font-display text-[0.7rem] font-semibold uppercase leading-snug tracking-[0.16em] text-grey transition-colors duration-[650ms] ease-brand group-hover:text-brand">
+      {client.name}
+    </span>
+  );
+}
 
 export function WorkGrid({
   clients,
@@ -45,26 +55,15 @@ export function WorkGrid({
         >
           <div
             data-cursor="hover"
-            className="group relative flex aspect-[16/9] items-center justify-center overflow-hidden px-8 text-center"
+            className="group relative flex aspect-[16/9] flex-col items-center justify-center overflow-hidden px-8 text-center"
           >
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 bg-brand-soft/60 transition-transform duration-[650ms] ease-brand group-hover:scale-y-100"
             />
 
-            {client.logo ? (
-              <Image
-                src={client.logo}
-                alt={client.name}
-                width={320}
-                height={120}
-                className="relative h-auto w-full max-w-[190px] object-contain opacity-60 grayscale transition-[filter,opacity] duration-[650ms] ease-brand group-hover:opacity-100 group-hover:grayscale-0"
-              />
-            ) : (
-              <span className="relative font-display text-[clamp(1rem,1.6vw,1.35rem)] font-semibold uppercase tracking-[0.14em] text-grey transition-colors duration-[650ms] ease-brand group-hover:text-brand">
-                {client.name}
-              </span>
-            )}
+            <ClientLogo client={client} className="relative" />
+            <Caption client={client} />
           </div>
         </motion.li>
       ))}
@@ -91,25 +90,14 @@ export function WorkStrip({ clients }: { clients: readonly Client[] }) {
       {clients.map((client, i) => (
         <motion.li
           key={client.name}
-          className="group flex items-center justify-center"
+          className="group flex flex-col items-center justify-center"
           data-cursor="hover"
           initial={{ opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           transition={{ duration: 0.7, ease: EASE, delay: i * 0.06 }}
         >
-          {client.logo ? (
-            <Image
-              src={client.logo}
-              alt={client.name}
-              width={280}
-              height={110}
-              className="h-auto w-full max-w-[150px] object-contain opacity-55 grayscale transition-[filter,opacity] duration-[650ms] ease-brand group-hover:opacity-100 group-hover:grayscale-0"
-            />
-          ) : (
-            <span className="text-center font-display text-[0.8rem] font-semibold uppercase leading-snug tracking-[0.13em] text-grey transition-colors duration-[650ms] ease-brand group-hover:text-brand">
-              {client.name}
-            </span>
-          )}
+          <ClientLogo client={client} size="sm" />
+          <Caption client={client} />
         </motion.li>
       ))}
     </ul>

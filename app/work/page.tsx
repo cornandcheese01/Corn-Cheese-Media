@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { work } from "@/content/site";
+import { withLogos } from "@/lib/client-logos";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -23,7 +24,7 @@ export default function WorkPage() {
 
       <Section className="pt-0 md:pt-0 lg:pt-0">
         <div className="shell">
-          <WorkGrid clients={work.clients} />
+          <WorkGrid clients={withLogos(work.clients)} />
         </div>
       </Section>
 

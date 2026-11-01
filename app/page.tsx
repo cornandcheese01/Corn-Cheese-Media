@@ -1,12 +1,14 @@
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { FoundersNote } from "@/components/sections/founders-note";
 import { Hero } from "@/components/sections/hero";
+import { LogoMarquee } from "@/components/sections/logo-marquee";
 import { SolutionsList } from "@/components/sections/solutions-list";
 import { Testimonials } from "@/components/sections/testimonials";
 import { WorkStrip } from "@/components/sections/work-grid";
 import { GlassButton } from "@/components/ui/glass-button";
 import { Reveal, RevealRule, RevealText } from "@/components/ui/reveal";
 import { Section, SectionHead } from "@/components/ui/section";
+import { withLogos } from "@/lib/client-logos";
 import { highlightWord } from "@/lib/highlight-word";
 import {
   solutionsTeaser,
@@ -22,9 +24,19 @@ import {
  * 05 Solutions · 06 Founders Note · 07 Work · 08 Testimonials · 09 Closing CTA
  */
 export default function HomePage() {
+  // Logos are picked up from /public/brand/clients at build time.
+  const clients = withLogos(work.clients);
+
   return (
     <>
       <Hero />
+
+      {/* A quiet loop of client marks straight under the hero. */}
+      <section className="border-b border-line bg-white py-10 md:py-12">
+        <div className="shell">
+          <LogoMarquee clients={clients} label={workTeaser.headline} />
+        </div>
+      </section>
 
       {/* 03 — WHAT WE DO -------------------------------------------- */}
       <Section>
@@ -128,7 +140,7 @@ export default function HomePage() {
 
           <RevealRule className="my-14 bg-line" />
 
-          <WorkStrip clients={work.clients} />
+          <WorkStrip clients={clients} />
         </div>
       </Section>
 

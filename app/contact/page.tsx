@@ -4,7 +4,9 @@ import { ContactForm } from "@/components/sections/contact-form";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal, RevealRule } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
-import { contact, contactPage } from "@/content/site";
+import { WorkStrip } from "@/components/sections/work-grid";
+import { contact, contactPage, work } from "@/content/site";
+import { withLogos } from "@/lib/client-logos";
 
 export const metadata: Metadata = {
   title: "Contact Now",
@@ -71,6 +73,14 @@ export default function ContactPage() {
               </Reveal>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* The brands that trusted us - last thing seen before someone writes. */}
+      <Section tone="offwhite" className="py-16 md:py-20 lg:py-24">
+        <div className="shell">
+          <p className="kicker mb-10">{work.headline}</p>
+          <WorkStrip clients={withLogos(work.clients)} />
         </div>
       </Section>
     </>

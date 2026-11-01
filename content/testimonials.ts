@@ -33,7 +33,7 @@ export type Testimonial = {
 
 export const testimonialsSection = {
   kicker: "Testimonials",
-  headline: "",
+  headline: "   ",
 } as const;
 
 export const testimonials: Testimonial[] = [
