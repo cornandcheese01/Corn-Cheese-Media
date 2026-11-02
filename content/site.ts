@@ -7,11 +7,14 @@
  * Do not add claims, statistics, clients, case studies, pricing or services
  * that are not in that document.
  *
- * ONE EXCEPTION: two of the eight solutions and the three solution-category
- * titles/introductions come from the solutions-architecture brief, not the
- * PDF — see the note above `solutionCategories`. If copy needs to change, change it here —
- * components read from this file and never hardcode copy.
+ * ONE EXCEPTION: the homepage hero line, the services / categories /
+ * industries and the closing call to action come from later client briefs
+ * rather than the PDF. Services, categories and industries are in
+ * content/services.ts. If copy needs to change, change it there or here —
+ * components read from these files and never hardcode copy.
  */
+
+import { allServices } from "./services";
 
 export const site = {
   name: "Corn & Cheese Media",
@@ -59,8 +62,8 @@ export const hero = {
   /** The small brand line above the big headline. */
   headline: "We're Corn & Cheese Media.",
   title: "We are Content Makers.",
-  tagline: "We know how to make content that works.",
-  body: "From building original content IPs to creating AI-powered videos and editing content at scale, we bring everything your brand needs to create, produce and grow video content, all under one roof.",
+  tagline: "Built to capture attention. Designed to drive action.",
+  body: "From building original content IPs to creating AI-powered videos, executing advertising campaigns and building growth systems, we bring strategy, creativity and technology together to help brands move forward.",
   stats: [
     { value: "5+", unit: "Years", label: "Of Content Experience" },
     { value: "500+", unit: "Videos", label: "Produced in a Month" },
@@ -68,13 +71,19 @@ export const hero = {
   ],
   subheadline:
     "We use data, not just trends, to build better marketing. By combining consumer insights, creative thinking, and performance-driven execution, we help manufacturing, deep tech, and ambitious businesses grow across India and globe.",
-  cta: { label: "Start With The Truth", href: "/what-we-do" },
+  ctas: [
+    { label: "Explore What We Do", href: "/what-we-do" },
+    { label: "Let's Talk", href: "/contact" },
+  ],
 } as const;
 
 export const whatWeDoTeaser = {
   kicker: "What We Do",
   headline: "We look at data before we look for ideas.",
-  body: "We're a data + advertising company. Before we build a strategy, design a campaign, or launch an ad, we study how people think, what they value, and what drives their decisions. We turn those insights into smarter strategies, sharper creative, and advertising that delivers real business results.",
+  body: [
+    "We're a data + advertising company. Before we build a strategy, design a campaign or launch an ad, we study how people think, what they value and what drives their decisions.",
+    "We turn those insights into smarter strategies, sharper creative and advertising that delivers real business results.",
+  ],
   cta: { label: "See What We Do", href: "/what-we-do" },
 } as const;
 
@@ -85,173 +94,7 @@ export const whoWeAreTeaser = {
   cta: { label: "Know Us Better", href: "/who-we-are" },
 } as const;
 
-/* ------------------------------------------------------------------ */
-/* SOLUTIONS — ONE SOURCE FOR THE HOMEPAGE INDEX AND THE SOLUTIONS PAGE */
-/* ------------------------------------------------------------------ */
-
-/**
- * Nine solutions in three parent categories. The categories are groupings,
- * not services: they carry a title and an introduction, and own an ordered
- * list of the services beneath them. Order here IS the display order, and the
- * big numbers 01-08 run continuously across the categories.
- *
- * COPY PROVENANCE
- *   - The first six solutions (social, influencer, performance, website,
- *     manufacturing, deep tech) keep their approved PDF copy untouched.
- *   - Solar & Renewable Energy Marketing and Marketing, PR & Digital are NOT
- *     in the PDF. Their title, body and line
- *     come from the solutions-architecture brief (body verbatim; `line` is a
- *     condensed one-liner of that same body for the homepage index). Reconcile
- *     them with the content document before publishing.
- *   - Category titles and introductions are the brief's, verbatim.
- *
- * IMAGES travel with the service they belong to, never by list position —
- * reordering must not move a photo onto the wrong service. The three new
- * services use the generic default photo until dedicated photography exists:
- * drop the file into /public/solutions and change `image` here.
- */
-export type Solution = {
-  number: string;
-  slug: string;
-  title: string;
-  /** One line, for the homepage index. */
-  line: string;
-  /** Full description, for the Solutions page. */
-  body: string;
-  image: string;
-};
-
-export type SolutionCategory = {
-  number: string;
-  slug: string;
-  title: string;
-  intro: string;
-  /** Per-category colour: a band gradient plus a solid accent. 01 is the logo blue; 02 and 03 are distinct hues. */
-  theme: { from: string; to: string; accent: string };
-  items: readonly Solution[];
-};
-
-const PLACEHOLDER_IMAGE = "/solutions/default.jpg";
-
-export const solutionCategories: readonly SolutionCategory[] = [
-  {
-    number: "01",
-    slug: "growth-marketing",
-    title: "Growth & Marketing",
-    theme: { from: "#1670F0", to: "#0B4FCC", accent: "#1677FF" },
-    intro:
-      "Cross-industry marketing capabilities that help businesses build visibility, reach audiences, generate demand, and grow.",
-    items: [
-      {
-        number: "01",
-        slug: "social-media-optimization",
-        title: "Social Media Optimization",
-        line: "Profiles and engagement tuned to grow organically.",
-        body: "Your profiles, tuned to actually earn reach, not just post on schedule. We fix what's stopping organic growth: positioning on the profile itself, content rhythm and the engagement patterns platforms reward.",
-        image: "/solutions/solution_1.png",
-      },
-      {
-        number: "02",
-        slug: "performance-marketing",
-        title: "Performance Marketing",
-        line: "Meta and Google Ads built to convert, not just impress.",
-        body: "Meta Ads and Google Ads built around a conversion goal, not a vanity metric. Every campaign is structured, tested and optimized against what it actually needs to do: leads, sales or sign ups.",
-        image: "/solutions/performance.jpg",
-      },
-      {
-        number: "03",
-        slug: "influencer-marketing",
-        title: "Influencer Marketing",
-        line: "Paid and barter creator partnerships that match your category.",
-        body: "Creator partnerships matched to your category and audience, run both paid and barter. We pick creators whose audience overlaps with your buyer, not whoever has the biggest following.",
-        image: "/solutions/influencer.jpg",
-      },
-    ],
-  },
-  {
-    number: "02",
-    slug: "industry-specializations",
-    title: "Industry Specializations",
-    theme: { from: "#0E8A94", to: "#0A5963", accent: "#0E8A94" },
-    intro:
-      "Specialized marketing solutions designed around the unique audiences, buying journeys, and business challenges of specific industries.",
-    items: [
-      {
-        number: "04",
-        slug: "manufacturing-marketing",
-        title: "Manufacturing Marketing",
-        line: "Built for how manufacturing businesses actually sell.",
-        body: "Marketing built for how manufacturing businesses actually sell. Long consideration cycles, technical buyers and trust built over time. We specialize in this category and understand what actually moves a manufacturing buyer, which most agencies built only for consumer brands don't.",
-        image: "/solutions/manufacturing.jpg",
-      },
-      {
-        number: "05",
-        slug: "deep-tech-marketing",
-        title: "Deep Tech Marketing",
-        line: "For products too complex for surface level marketing.",
-        body: "For founders building on deep tech and AI who need their product to reach the right audience, not just any audience. Our team takes the time to understand how the product is actually built, so the marketing goes past the surface and speaks credibly to a technical buyer.",
-        image: "/solutions/deep-tech.jpg",
-      },
-      {
-        number: "06",
-        slug: "solar-renewable-energy-marketing",
-        title: "Solar & Renewable Energy Marketing",
-        line: "Marketing for solar manufacturers, installers, distributors and clean-energy businesses.",
-        body: "Marketing for solar manufacturers, installers, distributors, clean-energy businesses, and renewable technology companies.",
-        image: "/solutions/renew.PNG",
-      },
-    ],
-  },
-  {
-    number: "03",
-    slug: "creative-digital-solutions",
-    title: "Creative & Digital Solutions",
-    theme: { from: "#6247DA", to: "#3B2A9A", accent: "#6247DA" },
-    intro:
-      "Production, digital platforms, and communication capabilities that help businesses express their value and deliver their marketing effectively.",
-    items: [
-      {
-        number: "07",
-        slug: "website-development",
-        title: "Website Development",
-        line: "Fast websites built to convert, not just to inform.",
-        body: "Fast websites built to convert, that represent the brand properly instead of just hosting information. Built to move a visitor toward a decision, not just describe the business to them.",
-        image: "/solutions/website.jpg",
-      },
-      {
-        number: "08",
-        slug: "marketing-pr-digital",
-        title: "Marketing, PR & Digital",
-        line: "Brand communications, public relations and media outreach.",
-        body: "Brand communications, public relations, media outreach, digital presence, and integrated communication initiatives.",
-        image: PLACEHOLDER_IMAGE,
-      },
-    ],
-  },
-];
-
-export const solutionsTeaser = {
-  kicker: "Solutions",
-  headline: "One team for everything your brand needs.",
-  cta: { label: "Explore Solutions", href: "/solutions" },
-  /** The same eight services in the same order, each tagged with its parent category. */
-  items: solutionCategories.flatMap((category) =>
-    category.items.map((item) => ({
-      number: item.number,
-      title: item.title,
-      line: item.line,
-      image: item.image,
-      group: {
-        number: category.number,
-        title: category.title,
-        intro: category.intro,
-        accent: category.theme.accent,
-        from: category.theme.from,
-        to: category.theme.to,
-      },
-    })),
-  ),
-} as const;
+/* Services, categories and industries live in content/services.ts. */
 
 export const workTeaser = {
   kicker: "Work",
@@ -271,9 +114,10 @@ export const platforms = {
 } as const;
 
 export const closing = {
-  headline:
-    "If your brand's ready to grow on data instead of guesswork, let's talk.",
-  cta: { label: "Contact Now", href: "/contact" },
+  kicker: "Let's build something that works.",
+  headline: "Ready to make your brand matter?",
+  body: "Whether you need a content engine, a smarter advertising strategy or a complete digital growth partner, let's figure out what's next for your brand.",
+  cta: { label: "Start a Conversation", href: "/contact" },
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -346,20 +190,6 @@ export const whoWeAre = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* PAGE 4 — SOLUTIONS                                                  */
-/* ------------------------------------------------------------------ */
-
-export const solutions = {
-  eyebrow: "Solutions",
-  headline: "Solutions built for you.",
-  cta: { label: "Talk to Us About Your Brand", href: "/contact" },
-  /** Parent categories, each owning its ordered services. */
-  categories: solutionCategories,
-  /** Every service, flat, in display order — the contact form's options derive from this. */
-  items: solutionCategories.flatMap((category) => category.items),
-} as const;
-
-/* ------------------------------------------------------------------ */
 /* PAGE 5 — WORK                                                       */
 /* ------------------------------------------------------------------ */
 
@@ -398,5 +228,5 @@ export const contactPage = {
   eyebrow: "Contact Now",
   headline: "Let's talk about your brand.",
   body: "Tell us where your brand is stuck, or where it's ready to grow. We'll get back to you.",
-  serviceOptions: solutions.items.map((s) => s.title),
+  serviceOptions: allServices.map((s) => s.title),
 } as const;

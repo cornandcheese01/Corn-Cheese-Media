@@ -1,8 +1,9 @@
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { Hero } from "@/components/sections/hero";
 import { LogoMarquee } from "@/components/sections/logo-marquee";
+import { ContentProduction, GrowthDigital } from "@/components/sections/home-services";
+import { Industries } from "@/components/sections/industries";
 import { PlatformsStrip } from "@/components/sections/platforms-strip";
-import { SolutionsShowcase } from "@/components/sections/solutions-showcase";
 import { Testimonials } from "@/components/sections/testimonials";
 import { WorkStrip } from "@/components/sections/work-grid";
 import { GlassButton } from "@/components/ui/glass-button";
@@ -12,7 +13,6 @@ import { withLogos } from "@/lib/client-logos";
 import { getHeroClips } from "@/lib/hero-clips";
 import { highlightWord } from "@/lib/highlight-word";
 import {
-  solutionsTeaser,
   whatWeDoTeaser,
   whoWeAreTeaser,
   work,
@@ -21,9 +21,9 @@ import {
 
 /**
  * HOMEPAGE
- * 01 Opening screen · 02 Hero · 03 What We Do · 04 Who We Are ·
- * 05 Solutions · 06 Platforms · 07 Work · 08 Testimonials ·
- * 09 Closing CTA
+ * 01 Opening screen · 02 Hero · 03 What We Do · 04 Content & Production ·
+ * 05 Growth, Advertising & Digital · 06 Industries We Understand ·
+ * 07 Platforms · 08 Work · 09 Testimonials · 10 Who We Are · 11 Closing CTA
  */
 export default function HomePage() {
   // Logos are picked up from /public/brand/clients at build time.
@@ -60,9 +60,11 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5 lg:pt-4">
-              <Reveal delay={0.12}>
-                <p className="lede max-w-xl">{whatWeDoTeaser.body}</p>
-              </Reveal>
+              {whatWeDoTeaser.body.map((paragraph, i) => (
+                <Reveal key={paragraph} delay={0.12 + i * 0.08} className={i > 0 ? "mt-5" : undefined}>
+                  <p className="lede max-w-xl">{paragraph}</p>
+                </Reveal>
+              ))}
               <Reveal delay={0.22} className="mt-10">
                 <GlassButton href={whatWeDoTeaser.cta.href}>
                   {whatWeDoTeaser.cta.label}
@@ -73,8 +75,40 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 04 — WHO WE ARE -------------------------------------------- */}
-      <Section tone="tint">
+      {/* 04 — CONTENT & PRODUCTION --------------------------------- */}
+      <ContentProduction />
+
+      {/* 05 — GROWTH, ADVERTISING & DIGITAL ------------------------- */}
+      <GrowthDigital />
+
+      {/* 06 — INDUSTRIES WE UNDERSTAND ------------------------------ */}
+      <Industries variant="home" />
+
+      {/* 07 — PLATFORMS ----------------------------------------------- */}
+      <PlatformsStrip />
+
+      {/* 08 — WORK --------------------------------------------------- */}
+      <Section tone="offwhite" className="py-24 md:py-28 lg:py-32">
+        <div className="shell">
+          <SectionHead kicker={workTeaser.kicker}>
+            <RevealText
+              text={"Brands who trusted us\nwith the truth."}
+              as="h2"
+              className="display-sm"
+            />
+          </SectionHead>
+
+          <RevealRule className="my-14 bg-line" />
+
+          <WorkStrip clients={clients} />
+        </div>
+      </Section>
+
+      {/* 09 — TESTIMONIALS ------------------------------------------ */}
+      <Testimonials />
+
+      {/* 10 — WHO WE ARE -------------------------------------------- */}
+      <Section>
         <div className="shell">
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -103,51 +137,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 05 — SOLUTIONS --------------------------------------------- */}
-      <Section>
-        <div className="shell">
-          <SectionHead kicker={solutionsTeaser.kicker} className="mb-16 md:mb-20">
-            <RevealText
-              text={"One team for everything\nyour brand needs."}
-              as="h2"
-              className="display"
-            />
-          </SectionHead>
-
-          <SolutionsShowcase items={solutionsTeaser.items} />
-
-          <Reveal delay={0.1} className="mt-14">
-            <GlassButton href={solutionsTeaser.cta.href}>
-              {solutionsTeaser.cta.label}
-            </GlassButton>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* 06 — PLATFORMS (the old Founders Note slot) --------------------- */}
-      <PlatformsStrip />
-
-      {/* 07 — WORK --------------------------------------------------- */}
-      <Section tone="offwhite" className="py-24 md:py-28 lg:py-32">
-        <div className="shell">
-          <SectionHead kicker={workTeaser.kicker}>
-            <RevealText
-              text={"Brands who trusted us\nwith the truth."}
-              as="h2"
-              className="display-sm"
-            />
-          </SectionHead>
-
-          <RevealRule className="my-14 bg-line" />
-
-          <WorkStrip clients={clients} />
-        </div>
-      </Section>
-
-      {/* 08 — TESTIMONIALS ------------------------------------------ */}
-      <Testimonials />
-
-      {/* 09 — CLOSING CTA ------------------------------------------- */}
+      {/* 11 — CLOSING CTA ------------------------------------------- */}
       <ClosingCta />
     </>
   );

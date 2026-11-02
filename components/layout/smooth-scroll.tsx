@@ -22,6 +22,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       easing: (t: number) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
       syncTouch: false,
+      // In-page anchors (the Solutions category menu, the homepage card links) glide instead of jumping,
+      // stopping clear of the fixed header.
+      anchors: { offset: -92 },
     });
     lenisRef.current = lenis;
 
@@ -39,8 +42,17 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Every route change starts at the top, instantly.
+  // Every route change starts at the top, instantly - unless the link carries a
+  // #hash (a homepage service card pointing at its place on the Solutions page),
+  // in which case it lands on that element, clear of the fixed header.
   useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (target) {
+      if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: -92, immediate: true });
+      else target.scrollIntoView();
+      return;
+    }
     lenisRef.current?.scrollTo(0, { immediate: true });
     window.scrollTo(0, 0);
   }, [pathname]);

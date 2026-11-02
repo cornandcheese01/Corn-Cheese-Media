@@ -8,12 +8,8 @@ import { LogoMark } from "@/components/ui/logo";
 import { Reveal, RevealText } from "@/components/ui/reveal";
 import { closing } from "@/content/site";
 
-/** Approved closing headline, broken for the composition. Wording is verbatim. */
-const CLOSING_LINES = [
-  "If your brand's ready",
-  "to grow on data instead",
-  "of guesswork, let's talk.",
-];
+/** Closing headline, broken for the composition. */
+const CLOSING_LINES = ["Ready to make", "your brand matter?"];
 
 /**
  * 08 — CLOSING CTA
@@ -58,13 +54,22 @@ export function ClosingCta() {
           className="mb-10 opacity-90"
         />
 
+        <Reveal className="mb-6 flex items-center gap-4">
+          <span className="h-px w-8 bg-brand" aria-hidden="true" />
+          <span className="kicker !text-white/70">{closing.kicker}</span>
+        </Reveal>
+
         <RevealText
           text={CLOSING_LINES.join("\n")}
           as="h2"
           className="display max-w-6xl text-white"
         />
 
-        <Reveal delay={0.35} className="mt-12">
+        <Reveal delay={0.25} className="mt-8">
+          <p className="max-w-xl font-body text-[1.05rem] leading-[1.7] text-white/85">{closing.body}</p>
+        </Reveal>
+
+        <Reveal delay={0.35} className="mt-10">
           <GlassButton href={closing.cta.href} tone="onDark">
             {closing.cta.label}
           </GlassButton>

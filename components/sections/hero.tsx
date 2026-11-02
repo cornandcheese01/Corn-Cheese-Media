@@ -180,14 +180,21 @@ export function Hero({ clips = [] }: { clips?: HeroClip[] }) {
           </motion.p>
 
           <motion.div
-            className="mt-8"
+            className="mt-8 flex flex-wrap items-center gap-3"
             initial={{ opacity: 0, y: 22 }}
             animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.68 }}
           >
-            <GlassButton href={hero.cta.href} tone="onDark">
-              {hero.cta.label}
-            </GlassButton>
+            {hero.ctas.map((cta, i) => (
+              <GlassButton
+                key={cta.label}
+                href={cta.href}
+                tone="onDark"
+                className={i === 1 ? "!border-brand/60 !bg-brand/20" : undefined}
+              >
+                {cta.label}
+              </GlassButton>
+            ))}
           </motion.div>
 
           {/* The three figures */}

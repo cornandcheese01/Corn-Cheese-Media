@@ -100,23 +100,27 @@ between the two variants depending on what it is currently over.
 
 ```
 app/
-  page.tsx            Homepage — 01 opening · 02 hero · 03 what we do
-                      04 who we are · 05 solutions · 06 work
-                      07 testimonials · 08 closing CTA
+  page.tsx            Homepage - 01 opening · 02 hero · 03 what we do
+                      04 content & production · 05 growth & digital
+                      06 industries · 07 platforms · 08 work
+                      09 testimonials · 10 who we are · 11 closing CTA
   what-we-do/         "We start with your consumer." + pinned 3-step process
   who-we-are/         "Why we're called Corn & Cheese Media."
-  solutions/          Three parent categories → eight services (see below)
-  work/               Client grid (logos only — no case studies)
+  solutions/          Three categories -> eight services, then industries
+  work/               Client grid (logos only - no case studies)
   contact/            Details + premium form
 components/
   ui/                 halftone-flow · circular-testimonials · glass-button
                       magnetic · reveal · use-reveal · logo · section
-                      page-hero · motifs (original SVG illustrations)
+                      page-hero · service-card (flagship + compact cards)
+                      motifs (original SVG illustrations)
   layout/             site-header · site-footer · cursor · smooth-scroll
-  sections/           hero · hero-reel · solutions-list · work-grid
-                      process-story · testimonials · closing-cta
-                      contact-form · logo-marquee
-content/              site.ts (approved copy) · testimonials.ts (placeholders)
+  sections/           hero · hero-reel · home-services
+                      service-detail · industries · platforms-strip
+                      work-grid · process-story · testimonials
+                      closing-cta · contact-form · logo-marquee
+content/              site.ts (page copy) · services.ts (services, categories,
+                      industries) · testimonials.ts (placeholders)
 docs/                 The approved content PDF + extracted text
 lib/                  utils.ts (cn helper) · highlight-word.tsx (see below)
 ```
@@ -194,43 +198,52 @@ not at all with reduced motion on.
 
 ---
 
-## Solutions architecture
+## Services, categories and industries
 
-Nine solutions in three parent categories. **`solutionCategories` in
-`content/site.ts` is the single source** — the Solutions page, the homepage
-index and the contact form's service options all derive from it, so the order,
-numbering (01–08, continuous across categories) and photographs can't drift
-apart.
+Three categories, **eight** numbered services. `content/services.ts` is the
+single source: the homepage cards, the Solutions page, the contact form's
+service options and the deep links between them all read from it, so copy,
+numbering and order can't drift apart.
 
-| Category | Services, in display order |
+| Category | Services |
 | --- | --- |
-| 01 Growth & Marketing | 01 Social Media Optimization · 02 Performance Marketing · 03 Influencer Marketing |
-| 02 Industry Specializations | 04 Manufacturing Marketing · 05 Deep Tech Marketing · 06 Solar & Renewable Energy Marketing |
-| 03 Creative & Digital Solutions | 07 Website Development · 08 Marketing, PR & Digital |
+| 01 Content & Production | 01 End-to-End IP Development · 02 C&C Edits · 03 AI Video Production |
+| 02 Growth & Advertising | 04 Social Media Growth · 05 Performance Marketing & Lead Generation · 06 Influencer & Creator Marketing |
+| 03 Digital Experience & Communications | 07 Website Design & Development · 08 PR & Digital Communications |
 
-- **Solutions page**: a category jump menu under the headline; then for each
-  category a dark band (number, title, introduction, and an index linking down
-  to each of its services) followed by that category's three service sections.
-- **Homepage index**: the same eight in the same order, with each category's
-  title and introduction above its rows; the sticky photo card names the
-  category of whatever row is active.
-- **Photos belong to the service, not the list position.** Each solution
-  carries its own `image`. (The index used to pick photos by array position,
-  which would have attached the wrong photo to a service the moment the order
-  changed.)
-- The header now checks *every* `[data-dark-region]`, not just the first, so it
-  inverts correctly over all three category bands.
+Each service has two sets of words: `summary` + `highlights` (the short
+version on the homepage cards, the list is what a card opens to) and
+`tagline` + `description` + `capabilities` (the full version on the Solutions
+page). Inbound growth is a capability of service 05, not a service of its own.
 
-**Content that needs your attention before publishing**
+**Industries** (Manufacturing & Industrial, Deep Tech & AI, Solar & Renewable
+Energy) are specialisations, not services: they live in `industries`, show on
+the homepage and on the Solutions page, and are never numbered or counted.
 
-- The approved PDF only contains six services. **Solar & Renewable Energy
-  Marketing and Marketing, PR & Digital come from
-  the solutions-architecture brief** (full descriptions verbatim; the homepage
-  one-liners are condensed from them). Category titles and introductions are
-  also the brief's. Reconcile all of it with the content document.
-- The two new services have **no dedicated photograph** yet and use the
-  generic `/solutions/default.jpg`. Add a file to `public/solutions/` and set
-  `image` on that service in `content/site.ts` — one line each.
+- **Homepage**: Content & Production shows the three flagship services as tall
+  visual cards (`FlagshipCard`); Growth & Digital shows the other five as
+  quieter text cards (`CompactCard`). Each card links to its block on the
+  Solutions page (`/solutions#<slug>`).
+- **Solutions page**: hero + category menu, one chapter per category with each
+  service in full (all capabilities listed in the open), the industries, and a
+  closing CTA.
+- **Cards**: hover (only on devices that can hover), or tap / click / Enter /
+  Space to open. The capability list stays in the document when collapsed, so
+  it is readable by screen readers and nothing is hover-only.
+- **Photos**: each service carries its own `image` (and `imagePosition`, the
+  crop point) in `content/services.ts`; the homepage cards and the Solutions
+  page blocks both read it. The three Content & Production photos are in
+  `public/services/`, industry photographs in `public/industries/`.
+- Tailwind only emits classes it can read as whole strings: never build a
+  class name with a template literal (`${x}:hover:...`) - write it out.
+
+**Needs your attention before publishing**
+
+- All service and industry copy comes from the client's implementation brief,
+  not the approved PDF. Reconcile it with the content document.
+- The industry photographs and the Social / Performance / Influencer / Website /
+  PR photographs on the Solutions page are existing stock images. Replace them
+  with commissioned photography when it exists (one `image` line each).
 
 ---
 

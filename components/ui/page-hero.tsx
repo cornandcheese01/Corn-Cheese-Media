@@ -19,6 +19,7 @@ export function PageHero({
   eyebrow,
   headline,
   headlineLines,
+  headlineClassName,
   intro,
   visual,
   tint = false,
@@ -29,6 +30,8 @@ export function PageHero({
   headline: string;
   /** See `RevealText`'s `lines` — lets one word in the headline carry its own style. */
   headlineLines?: ReactNode[];
+  /** Overrides the default display size, for a longer headline. */
+  headlineClassName?: string;
   intro?: string;
   visual?: ReactNode;
   /** A faint light-blue glow in the top-right corner. Off by default. */
@@ -48,7 +51,7 @@ export function PageHero({
       <RevealText
         text={headline}
         as="h1"
-        className="display max-w-[16ch]"
+        className={cn("display max-w-[16ch]", headlineClassName)}
         lines={headlineLines}
       />
 
