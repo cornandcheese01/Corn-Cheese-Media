@@ -4,9 +4,12 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
+import { HeroReel } from "@/components/sections/hero-reel";
 import { GlassButton } from "@/components/ui/glass-button";
 import { EASE } from "@/components/ui/reveal";
 import { hero, opening } from "@/content/site";
+import type { HeroClip } from "@/lib/hero-clips";
+import { cn } from "@/lib/utils";
 
 /**
  * 01 — OPENING SCREEN  +  02 — HERO
@@ -16,8 +19,8 @@ import { hero, opening } from "@/content/site";
  * Halftone Flow field already running beneath it, and the brand speaks.
  *
  * The quote is dismissed by whichever comes first: the hold elapsing, a
- * scroll, or a click. It plays once per browsing session, so returning to
- * the homepage mid-visit goes straight to the hero.
+ * scroll, or a click. It plays on every page load / refresh. Navigating away
+ * and back within the same load (e.g. via the logo) goes straight to the hero.
  *
  * Hero implementation follows `heroic.txt`: the Halftone Flow component is
  * the hero visual, carried over intact and tuned to the brand palette. None
@@ -26,9 +29,16 @@ import { hero, opening } from "@/content/site";
  */
 
 const HOLD_MS = 3000;
-const SESSION_KEY = "cc-opening-seen";
+/**
+ * Module-level on purpose: it survives client-side navigation within one page
+ * load but resets on a refresh, which is exactly "play on every refresh".
+ * (Set on dismiss, not on mount, so React StrictMode's double effect can't
+ * swallow the first play in development.)
+ */
+let openingDoneThisLoad = false;
 
-const HEADLINE_LINES = ["Hi, we're", "Corn & Cheese", "Media."];
+/** The big headline, broken for the composition. */
+const TITLE_LINES = ["We are", "Content Makers."];
 
 /** The Ogilvy quote, broken for the composition. Wording is verbatim. */
 const QUOTE_LINES = [
@@ -38,7 +48,11 @@ const QUOTE_LINES = [
   'to save time."',
 ];
 
-export function Hero() {
+/**
+ * `clips`: the short videos in /public/hero (see lib/hero-clips.ts), shown
+ * sliding across the right of the hero.
+ */
+export function Hero({ clips = [] }: { clips?: HeroClip[] }) {
   const reduceMotion = useReducedMotion();
   const [ready, setReady] = useState(false);
   const [showOpening, setShowOpening] = useState(false);
@@ -46,26 +60,13 @@ export function Hero() {
 
   // Decide on the client so the server never renders a locked page.
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = window.sessionStorage.getItem(SESSION_KEY) === "1";
-    } catch {
-      seen = false;
-    }
-    setShowOpening(!seen);
+    setShowOpening(!openingDoneThisLoad);
     setReady(true);
   }, []);
 
   const dismiss = useCallback(() => {
-    setShowOpening((open) => {
-      if (!open) return open;
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, "1");
-      } catch {
-        /* storage unavailable — the opening simply plays again next time */
-      }
-      return false;
-    });
+    openingDoneThisLoad = true;
+    setShowOpening(false);
   }, []);
 
   // Nothing else competes with the quote while it holds — the header fades out
@@ -121,99 +122,98 @@ export function Hero() {
       data-dark-region
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-black"
     >
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 h-full w-full object-cover"
-      >
-        <source src="/hero_video.mp4" type="video/mp4" />
-      </video>
-
-
-      {/* Legibility scrim. Three quiet layers rather than one heavy one: a flat
-          knock-down, a vignette that keeps the light weighted to the upper
-          right, and a deep foot so the headline always sits on near-black. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-black/10" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(115%_85%_at_78%_12%,transparent_0%,rgba(0,0,0,0.45)_55%,rgba(0,0,0,0.85)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-black via-black/85 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 to-transparent"
-      />
-
-      {/* Structural hairlines, carried over from the reference composition. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[var(--gutter)] top-0 h-full w-px bg-white/10" />
-        <div className="absolute right-[var(--gutter)] top-0 h-full w-px bg-white/10" />
-        <div className="absolute inset-x-0 top-[22%] h-px bg-white/[0.07]" />
+      {/* ------------------------------------------------------ THE REEL */}
+      {/* Right of the copy on desktop, bleeding off the edge; under it on mobile. */}
+      <div className="relative z-0 order-2 mt-2 pb-10 lg:absolute lg:right-0 lg:top-1/2 lg:order-none lg:mt-0 lg:w-[54%] lg:max-w-[1100px] lg:-translate-y-[46%] lg:pb-0">
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={heroState === "show" ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
+          transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
+        >
+          <HeroReel clips={clips} />
+        </motion.div>
       </div>
 
       {/* -------------------------------------------------- HERO CONTENT */}
-      <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-32 md:pb-20">
-        <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
-            <h1 className="display text-white">
-              {HEADLINE_LINES.map((line, i) => (
-                <span key={line} className="line-mask">
-                  <motion.span
-                    className="block"
-                    initial={{ y: "115%" }}
-                    animate={heroState === "show" ? { y: "0%" } : { y: "115%" }}
-                    transition={{ duration: 1, ease: EASE, delay: 0.15 + i * 0.09 }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-          </div>
+      <div className="shell relative z-10 order-1 flex flex-1 flex-col justify-center pb-6 pt-28 lg:min-h-[100svh] lg:pb-14 lg:pt-28">
+        <div className="max-w-[40rem] lg:max-w-[min(46%,36rem)]">
+          <motion.p
+            className="mb-1.5 font-grotesk text-[clamp(1.05rem,1.5vw,1.4rem)] font-medium tracking-[-0.03em] text-white/85 md:mb-2"
+            initial={{ opacity: 0, y: 16 }}
+            animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+          >
+            {hero.headline}
+          </motion.p>
 
-          <div className="lg:col-span-5 lg:pb-4">
-            <motion.p
-              className="max-w-xl font-body text-[1.0625rem] leading-relaxed text-white/70 md:text-[1.15rem]"
-              initial={{ opacity: 0, y: 22 }}
-              animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
-            >
-              {hero.subheadline}
-            </motion.p>
+          <h1 className="font-grotesk text-[clamp(2.4rem,4vw,4rem)] font-normal leading-[0.98] tracking-[-0.04em] text-white">
+            {TITLE_LINES.map((line, i) => (
+              <span key={line} className="line-mask">
+                <motion.span
+                  className={cn("block", i === 1 && "text-brand")}
+                  initial={{ y: "115%" }}
+                  animate={heroState === "show" ? { y: "0%" } : { y: "115%" }}
+                  transition={{ duration: 1, ease: EASE, delay: 0.2 + i * 0.09 }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
-            <motion.div
-              className="mt-9"
-              initial={{ opacity: 0, y: 22 }}
-              animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.62 }}
-            >
-              <GlassButton href={hero.cta.href} tone="onDark">
-                {hero.cta.label}
-              </GlassButton>
-            </motion.div>
-          </div>
+          <motion.p
+            className="mt-2.5 font-grotesk text-[clamp(1.1rem,1.6vw,1.5rem)] font-medium leading-snug tracking-[-0.035em] text-white md:mt-3"
+            initial={{ opacity: 0, y: 20 }}
+            animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}
+          >
+            {hero.tagline}
+          </motion.p>
+
+          <motion.p
+            className="mt-5 max-w-lg font-inter text-[1rem] leading-relaxed text-white/60 md:text-[1.05rem]"
+            initial={{ opacity: 0, y: 22 }}
+            animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.55 }}
+          >
+            {hero.body}
+          </motion.p>
+
+          <motion.div
+            className="mt-8"
+            initial={{ opacity: 0, y: 22 }}
+            animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.68 }}
+          >
+            <GlassButton href={hero.cta.href} tone="onDark">
+              {hero.cta.label}
+            </GlassButton>
+          </motion.div>
+
+          {/* The three figures */}
+          <motion.dl
+            className="mt-10 grid grid-cols-3 gap-5 md:mt-12 md:gap-8"
+            initial={{ opacity: 0, y: 18 }}
+            animate={heroState === "show" ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.82 }}
+          >
+            {hero.stats.map((stat) => (
+              <div key={stat.unit}>
+                <dt className="font-grotesk text-[clamp(1.6rem,2.8vw,2.7rem)] font-normal leading-none tracking-[-0.03em] text-corn">
+                  {stat.value}
+                </dt>
+                <dd className="mt-2">
+                  <span className="block font-grotesk text-[clamp(0.85rem,1.1vw,1.05rem)] font-medium leading-tight tracking-[-0.02em] text-corn">
+                    {stat.unit}
+                  </span>
+                  <span className="mt-1.5 block font-inter text-[0.72rem] leading-snug text-white/55 md:text-[0.82rem]">
+                    {stat.label}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
-
-        <motion.div
-          className="mt-14 flex items-center gap-4 md:mt-16"
-          initial={{ opacity: 0 }}
-          animate={heroState === "show" ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.85 }}
-        >
-          <span className="kicker text-white/45">Scroll</span>
-          <span aria-hidden="true" className="relative h-px w-16 overflow-hidden bg-white/20">
-            <motion.span
-              className="absolute inset-y-0 left-0 w-1/2 bg-white/70"
-              animate={reduceMotion ? {} : { x: ["-100%", "200%"] }}
-              transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity }}
-            />
-          </span>
-        </motion.div>
       </div>
 
       {/* ----------------------------------------------- OPENING SCREEN */}
@@ -291,7 +291,7 @@ export function Hero() {
 
             <div className="shell relative z-10">
               <blockquote className="max-w-6xl">
-                <p className="font-display text-[clamp(1.45rem,3.5vw,3.1rem)] font-semibold leading-[1.2] tracking-tightest text-white">
+                <p className="font-display text-[clamp(1.45rem,3.5vw,3.1rem)] font-medium leading-[1.2] tracking-tightest text-white">
                   {QUOTE_LINES.map((line, i) => (
                     <span key={line} className="line-mask">
                       <motion.span

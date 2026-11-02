@@ -140,7 +140,7 @@ export function ProcessStory({ steps }: { steps: readonly Step[] }) {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: EASE }}
-                className="font-display text-[clamp(5rem,9vw,9rem)] font-semibold leading-none tracking-tightest text-white"
+                className="font-display text-[clamp(5rem,9vw,9rem)] font-medium leading-none tracking-tightest text-white"
               >
                 {current?.number}
               </motion.span>
@@ -192,7 +192,7 @@ export function ProcessStory({ steps }: { steps: readonly Step[] }) {
             </div>
 
             <div className="mb-6 flex items-baseline gap-5">
-              <span className="font-display text-[0.75rem] font-semibold tracking-[0.18em] text-brand">
+              <span className="font-display text-[0.75rem] font-medium tracking-[0.18em] text-brand">
                 {step.number}
               </span>
               <span className="kicker lg:hidden">{step.step}</span>

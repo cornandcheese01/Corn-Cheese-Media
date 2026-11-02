@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 /**
  * Consistent vertical rhythm for every section on every page.
  *
- * Tones: white / offwhite are the neutral base. `tint` is a soft light blue
- * (a gentle break between white sections); `blue` is the logo blue as a full
- * colour band (white text - used sparingly, one per page at most); `ink` is
- * near-black.
+ * The whole site is one dark theme. Tones are quiet steps within it: `white`
+ * and `ink` are the black base, `offwhite` is a slightly lifted black, `tint`
+ * a deep navy, and `blue` a navy-to-black gradient band (used sparingly).
+ * Names are kept so every page's tone choices still read the same.
  */
 export function Section({
   children,
@@ -27,10 +27,10 @@ export function Section({
       data-dark-region={tone === "ink" || tone === "blue" ? "" : undefined}
       className={cn(
         "py-24 md:py-32 lg:py-40",
-        tone === "white" && "bg-white text-ink",
-        tone === "offwhite" && "bg-offwhite text-ink",
-        tone === "tint" && "bg-brand-soft text-ink",
-        tone === "blue" && "bg-[linear-gradient(135deg,#1670F0_0%,#0B4FCC_100%)] text-white",
+        tone === "white" && "bg-ink text-white",
+        tone === "offwhite" && "bg-offwhite text-white",
+        tone === "tint" && "bg-brand-soft text-white",
+        tone === "blue" && "bg-[linear-gradient(135deg,#0B2A66_0%,#0A0A0A_100%)] text-white",
         tone === "ink" && "bg-ink text-white",
         className,
       )}

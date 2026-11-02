@@ -1,0 +1,56 @@
+[
+  {
+    "src": "/hero/01-social-media-icons.mp4",
+    "poster": "/hero/01-social-media-icons.jpg",
+    "w": 640,
+    "h": 360
+  },
+  {
+    "src": "/hero/02-coffee-smartphone-laptop.mp4",
+    "poster": "/hero/02-coffee-smartphone-laptop.jpg",
+    "w": 270,
+    "h": 480
+  },
+  {
+    "src": "/hero/03-man-on-couch-phone.mp4",
+    "poster": "/hero/03-man-on-couch-phone.jpg",
+    "w": 270,
+    "h": 480
+  },
+  {
+    "src": "/hero/04-makeup-tutorial-recording.mp4",
+    "poster": "/hero/04-makeup-tutorial-recording.jpg",
+    "w": 252,
+    "h": 480
+  },
+  {
+    "src": "/hero/05-smartphone-ring-light.mp4",
+    "poster": "/hero/05-smartphone-ring-light.jpg",
+    "w": 270,
+    "h": 480
+  },
+  {
+    "src": "/hero/06-online-selling.mp4",
+    "poster": "/hero/06-online-selling.jpg",
+    "w": 270,
+    "h": 480
+  },
+  {
+    "src": "/hero/07-vlog-explaining.mp4",
+    "poster": "/hero/07-vlog-explaining.jpg",
+    "w": 640,
+    "h": 338
+  },
+  {
+    "src": "/hero/08-professional-camera-setup.mp4",
+    "poster": "/hero/08-professional-camera-setup.jpg",
+    "w": 640,
+    "h": 360
+  },
+  {
+    "src": "/hero/09-professional-video-shoot.mp4",
+    "poster": "/hero/09-professional-video-shoot.jpg",
+    "w": 270,
+    "h": 480
+  }
+]

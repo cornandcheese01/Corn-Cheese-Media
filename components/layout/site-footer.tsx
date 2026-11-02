@@ -8,10 +8,9 @@ import { contact, site } from "@/content/site";
  * A quiet agency footer, not a mega-footer. Contact details, navigation and
  * the lockup — nothing that isn't in the approved content.
  *
- * Grey-toned throughout (a soft grey ground, grey body copy) rather than the
- * page's white — it reads as its own quiet band under the site, distinct from
- * "just more page." Studio appears exactly once, down here, not repeated in
- * the list above it.
+ * A slightly lifted black under the page with grey copy, so it reads as its
+ * own quiet band. Studio appears exactly once, down here, not repeated in the
+ * list above it.
  */
 const CONTACT_ROWS = [
   { icon: FiMail, label: contact.email, href: `mailto:${contact.email}` },
@@ -28,12 +27,12 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-[3px] border-brand bg-[#F0F1F3]">
+    <footer className="border-t-[3px] border-brand bg-offwhite">
       <div className="shell py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
             <Link href="/" aria-label="Corn & Cheese Media — home" data-cursor="link" className="inline-block">
-              <Logo variant="dark" height={42} />
+              <Logo variant="light" height={42} />
             </Link>
             <p className="mt-6 max-w-sm font-body text-[1rem] text-grey">
               A Data + Advertising Company.

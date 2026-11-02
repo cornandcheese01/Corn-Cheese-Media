@@ -22,7 +22,7 @@ type Tone = "light" | "onDark";
 
 const base =
   "group/glass relative inline-flex items-center gap-3 overflow-hidden rounded-[10px] " +
-  "px-7 py-[0.95rem] font-display text-[0.8125rem] font-semibold uppercase tracking-[0.14em] " +
+  "px-7 py-[0.95rem] font-display text-[0.8125rem] font-medium uppercase tracking-[0.14em] " +
   "backdrop-blur-[12px] transition-[background-color,border-color,color,box-shadow,transform] " +
   "duration-500 ease-brand will-change-transform hover:scale-[1.02] active:scale-[0.99] " +
   "hover:border-brand hover:bg-brand hover:text-white " +
@@ -60,7 +60,7 @@ type CommonProps = {
 export function GlassButton({
   children,
   href,
-  tone = "light",
+  tone = "onDark",
   className,
   ...rest
 }: CommonProps & { href: string } & Omit<
@@ -98,7 +98,7 @@ export function GlassButton({
 
 export function GlassButtonAction({
   children,
-  tone = "light",
+  tone = "onDark",
   className,
   ...rest
 }: CommonProps & ComponentPropsWithoutRef<"button">) {

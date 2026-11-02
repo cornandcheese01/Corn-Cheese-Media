@@ -65,8 +65,8 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "bg-white pb-16 pt-[132px] md:pb-24 md:pt-[184px]",
-        tint && "bg-[radial-gradient(75%_95%_at_100%_0%,#DCEAFF_0%,rgba(234,242,255,0.55)_38%,rgba(255,255,255,0)_72%)]",
+        "bg-ink pb-16 pt-[132px] md:pb-24 md:pt-[184px]",
+        tint && "bg-[radial-gradient(75%_95%_at_100%_0%,rgba(22,119,255,0.26)_0%,rgba(11,26,51,0.5)_40%,rgba(10,10,10,0)_72%)]",
         className,
       )}
     >

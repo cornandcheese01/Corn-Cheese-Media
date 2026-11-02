@@ -1,14 +1,15 @@
 import { ClosingCta } from "@/components/sections/closing-cta";
-import { FoundersNote } from "@/components/sections/founders-note";
 import { Hero } from "@/components/sections/hero";
 import { LogoMarquee } from "@/components/sections/logo-marquee";
-import { SolutionsList } from "@/components/sections/solutions-list";
+import { PlatformsStrip } from "@/components/sections/platforms-strip";
+import { SolutionsShowcase } from "@/components/sections/solutions-showcase";
 import { Testimonials } from "@/components/sections/testimonials";
 import { WorkStrip } from "@/components/sections/work-grid";
 import { GlassButton } from "@/components/ui/glass-button";
 import { Reveal, RevealRule, RevealText } from "@/components/ui/reveal";
 import { Section, SectionHead } from "@/components/ui/section";
 import { withLogos } from "@/lib/client-logos";
+import { getHeroClips } from "@/lib/hero-clips";
 import { highlightWord } from "@/lib/highlight-word";
 import {
   solutionsTeaser,
@@ -21,7 +22,8 @@ import {
 /**
  * HOMEPAGE
  * 01 Opening screen · 02 Hero · 03 What We Do · 04 Who We Are ·
- * 05 Solutions · 06 Founders Note · 07 Work · 08 Testimonials · 09 Closing CTA
+ * 05 Solutions · 06 Platforms · 07 Work · 08 Testimonials ·
+ * 09 Closing CTA
  */
 export default function HomePage() {
   // Logos are picked up from /public/brand/clients at build time.
@@ -29,10 +31,10 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero clips={getHeroClips()} />
 
       {/* A quiet loop of client marks straight under the hero. */}
-      <section className="border-b border-line bg-white py-10 md:py-12">
+      <section className="border-b border-line bg-ink py-10 md:py-12">
         <div className="shell">
           <LogoMarquee clients={clients} label={workTeaser.headline} />
         </div>
@@ -87,7 +89,7 @@ export default function HomePage() {
 
             <div className="flex flex-col justify-end lg:col-span-6 lg:col-start-7">
               <Reveal delay={0.1}>
-                <p className="font-display text-[clamp(1.35rem,2.4vw,2.1rem)] font-semibold leading-[1.25] tracking-tightest text-ink">
+                <p className="font-display text-[clamp(1.35rem,2.4vw,2.1rem)] font-medium leading-[1.25] tracking-tightest text-white">
                   {whoWeAreTeaser.body}
                 </p>
               </Reveal>
@@ -112,11 +114,9 @@ export default function HomePage() {
             />
           </SectionHead>
 
-          <SolutionsList
-            items={solutionsTeaser.items.map((item) => ({ ...item, href: "/solutions" }))}
-          />
+          <SolutionsShowcase items={solutionsTeaser.items} />
 
-          <Reveal delay={0.1} className="mt-16">
+          <Reveal delay={0.1} className="mt-14">
             <GlassButton href={solutionsTeaser.cta.href}>
               {solutionsTeaser.cta.label}
             </GlassButton>
@@ -124,8 +124,8 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 06 — FOUNDERS NOTE ------------------------------------------ */}
-      <FoundersNote />
+      {/* 06 — PLATFORMS (the old Founders Note slot) --------------------- */}
+      <PlatformsStrip />
 
       {/* 07 — WORK --------------------------------------------------- */}
       <Section tone="offwhite" className="py-24 md:py-28 lg:py-32">

@@ -12,31 +12,19 @@ import { contact, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /**
- * The header sits over the page rather than in it. While it overlaps a dark
- * region (the homepage hero) it inverts to the white lockup on transparent;
- * past it, it settles into a quiet glass bar on white.
+ * The header sits over the page rather than in it: the white lockup on
+ * transparent, settling into a quiet dark glass bar once the page scrolls.
  *
  * Home is not a nav item — the logo returns users here from any page.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [overDark, setOverDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 24);
-      // Pages opt into the inverted header by marking regions [data-dark-region].
-      // Check every one — a page can have several (the Solutions page has a dark
-      // band per category plus the closing CTA), and the header is over a dark
-      // region if it overlaps any of them.
-      let over = false;
-      document.querySelectorAll<HTMLElement>("[data-dark-region]").forEach((region) => {
-        const rect = region.getBoundingClientRect();
-        if (rect.top <= 40 && rect.bottom > 76) over = true;
-      });
-      setOverDark(over);
     };
 
     update();
@@ -57,7 +45,6 @@ export function SiteHeader() {
     };
   }, [menuOpen]);
 
-  const inverted = overDark && !menuOpen;
 
   return (
     <>
@@ -65,8 +52,8 @@ export function SiteHeader() {
         data-site-header
         className={cn(
           "fixed inset-x-0 top-0 z-[200] transition-[background-color,backdrop-filter,border-color] duration-500 ease-brand",
-          scrolled && !inverted
-            ? "border-b border-line/80 bg-white/70 backdrop-blur-[12px]"
+          scrolled && !menuOpen
+            ? "border-b border-line/80 bg-ink/70 backdrop-blur-[12px]"
             : "border-b border-transparent bg-transparent",
         )}
       >
@@ -77,18 +64,7 @@ export function SiteHeader() {
             data-cursor="link"
             className="relative -ml-1 flex items-center py-2"
           >
-            <span className={cn("transition-opacity duration-500", inverted ? "opacity-0" : "opacity-100")}>
-              <Logo variant="dark" height={50} priority />
-            </span>
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute left-0 top-1/2 -translate-y-1/2 transition-opacity duration-500",
-                inverted ? "opacity-100" : "opacity-0",
-              )}
-            >
-              <Logo variant="light" height={50} />
-            </span>
+            <Logo variant="light" height={50} priority />
           </Link>
 
           <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
@@ -100,12 +76,8 @@ export function SiteHeader() {
                   href={item.href}
                   data-cursor="link"
                   className={cn(
-                    "group relative font-display text-[0.78rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-400 ease-brand",
-                    inverted
-                      ? "text-white/80 hover:text-white"
-                      : active
-                        ? "text-ink"
-                        : "text-grey hover:text-ink",
+                    "group relative font-display text-[0.78rem] font-medium uppercase tracking-[0.16em] transition-colors duration-400 ease-brand",
+                    active ? "text-white" : "text-white/70 hover:text-white",
                   )}
                 >
                   {item.label}
@@ -124,7 +96,7 @@ export function SiteHeader() {
             <div className="hidden lg:block">
               <GlassButton
                 href={site.cta.href}
-                tone={inverted ? "onDark" : "light"}
+                tone="onDark"
                 className="rounded-full px-6 py-3 text-[0.72rem]"
               >
                 {site.cta.label}
@@ -142,13 +114,13 @@ export function SiteHeader() {
               <span
                 className={cn(
                   "block h-px w-6 transition-all duration-500 ease-brand",
-                  menuOpen ? "translate-y-[3.5px] rotate-45 bg-ink" : inverted ? "bg-white" : "bg-ink",
+                  "bg-white", menuOpen && "translate-y-[3.5px] rotate-45",
                 )}
               />
               <span
                 className={cn(
                   "block h-px w-6 transition-all duration-500 ease-brand",
-                  menuOpen ? "-translate-y-[3.5px] -rotate-45 bg-ink" : inverted ? "bg-white" : "bg-ink",
+                  "bg-white", menuOpen && "-translate-y-[3.5px] -rotate-45",
                 )}
               />
             </button>
@@ -159,7 +131,7 @@ export function SiteHeader() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-[190] bg-white lg:hidden"
+            className="fixed inset-0 z-[190] bg-ink lg:hidden"
             initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
@@ -177,7 +149,7 @@ export function SiteHeader() {
                   >
                     <Link
                       href={item.href}
-                      className="block py-6 font-display text-[2.25rem] font-semibold leading-none tracking-tightest text-ink"
+                      className="block py-6 font-display text-[2.25rem] font-medium leading-none tracking-tightest text-white"
                     >
                       {item.label}
                     </Link>
@@ -195,10 +167,10 @@ export function SiteHeader() {
                   {site.cta.label}
                 </GlassButton>
                 <div className="font-body text-sm text-grey">
-                  <a href={`mailto:${contact.email}`} className="block hover:text-ink">
+                  <a href={`mailto:${contact.email}`} className="block hover:text-white">
                     {contact.email}
                   </a>
-                  <a href={`tel:${contact.phoneHref}`} className="block hover:text-ink">
+                  <a href={`tel:${contact.phoneHref}`} className="block hover:text-white">
                     {contact.phoneDisplay}
                   </a>
                   <p className="mt-1">{contact.studio}</p>

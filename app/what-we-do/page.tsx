@@ -22,12 +22,12 @@ export default function WhatWeDoPage() {
         headline={"We start with\nyour consumer."}
         headlineLines={[
           "We start with",
-          highlightWord("your consumer.", "consumer", "text-cheese font-semibold"),
+          highlightWord("your consumer.", "consumer", "text-cheese font-medium"),
         ]}
         intro={whatWeDo.intro}
         tint
         visual={
-          <ConsumerMotif className="h-auto w-full max-w-md text-ink opacity-[0.07]" />
+          <ConsumerMotif className="h-auto w-full max-w-md text-white opacity-[0.07]" />
         }
       />
 

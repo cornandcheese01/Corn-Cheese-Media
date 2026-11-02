@@ -73,9 +73,9 @@ would break the content rules. See `content/testimonials.ts`:
 Structural and navigational labels only — no claims: `Scroll`, `Navigate`,
 `Get in touch`, `Category 01–03`, `Let's talk & data`, form field labels,
 validation messages and aria-labels. The footer tagline ("A data plus
-advertising") and the Founders Note (a teaser of the approved "A Note,
-Directly From Us" — see below) are the two content decisions made this
-session; everything else in `content/site.ts` is unchanged.
+advertising") and the hero copy and figures (client-supplied, see below)
+are the content decisions made after the PDF; everything else in
+`content/site.ts` is unchanged.
 
 ---
 
@@ -101,11 +101,11 @@ between the two variants depending on what it is currently over.
 ```
 app/
   page.tsx            Homepage — 01 opening · 02 hero · 03 what we do
-                      04 who we are · 05 solutions · 06 founders note
-                      07 work · 08 testimonials · 09 closing CTA
+                      04 who we are · 05 solutions · 06 work
+                      07 testimonials · 08 closing CTA
   what-we-do/         "We start with your consumer." + pinned 3-step process
   who-we-are/         "Why we're called Corn & Cheese Media."
-  solutions/          Three parent categories → nine services (see below)
+  solutions/          Three parent categories → eight services (see below)
   work/               Client grid (logos only — no case studies)
   contact/            Details + premium form
 components/
@@ -113,9 +113,9 @@ components/
                       magnetic · reveal · use-reveal · logo · section
                       page-hero · motifs (original SVG illustrations)
   layout/             site-header · site-footer · cursor · smooth-scroll
-  sections/           hero · solutions-list · work-grid · process-story
-                      testimonials · closing-cta · contact-form
-                      founders-note
+  sections/           hero · hero-reel · solutions-list · work-grid
+                      process-story · testimonials · closing-cta
+                      contact-form · logo-marquee
 content/              site.ts (approved copy) · testimonials.ts (placeholders)
 docs/                 The approved content PDF + extracted text
 lib/                  utils.ts (cn helper) · highlight-word.tsx (see below)
@@ -123,10 +123,19 @@ lib/                  utils.ts (cn helper) · highlight-word.tsx (see below)
 
 ### Section-specific specs
 
-- **Hero** — built to `heroic.txt`. The Halftone Flow reference is implemented
-  as a native WebGL component (`components/ui/halftone-flow.tsx`): no iframe,
-  no Three.js, no GSAP, and none of the reference demo's content. The
-  reference shader's flow and halftone maths are preserved exactly.
+- **Hero** — copy and layout on the left, two rows of short videos sliding
+  in opposite directions on the right (`components/sections/hero-reel.tsx`).
+  Small tiles (tall ones, plus columns of two stacked landscape ones) travel
+  at 50 px/s, like the reference site. The whole site is one dark theme set in
+  Space Grotesk (headlines, figures) and Inter (text), the pairing that site
+  uses. The theme lives in the colour tokens in `tailwind.config.ts` and the
+  section tones in `components/ui/section.tsx`.
+  The clips are in `public/hero/` (see "Hero videos" below). The Halftone Flow
+  WebGL component from `heroic.txt` (`components/ui/halftone-flow.tsx`) is
+  still used by the closing banner and Solutions visuals.
+- **Opening quote** — the Ogilvy quote and portrait play on every page load
+  and refresh (not once per session). Navigating away and back within the same
+  load skips it.
 - **Testimonials** — built to `testomonial.txt`. The circular plate
   arrangement, centre-active state, rotateY offsets, arrow and keyboard
   navigation, autoplay, Framer Motion transition and word-by-word blur reveal
@@ -153,24 +162,56 @@ masked-line reveal. One shared rAF loop that drains to empty avoids both.
 
 ---
 
+## Hero videos
+
+Nine 6-second clips (about 900 KB in total) slide across the hero. They come
+from Pexels, which licenses its videos for free commercial use without
+attribution (credit is optional). Each was downloaded in a small rendition,
+trimmed to its first 6 seconds, stripped of audio and re-encoded to a few
+hundred KB; a poster frame sits beside each so a tile is never blank.
+
+| Pexels video | File |
+| --- | --- |
+| social-media-icons-8940663 | `01-social-media-icons` |
+| coffee-smartphone-laptop-lunch-4318554 | `02-coffee-smartphone-laptop` |
+| a-man-sitting-on-a-couch-holding-a-cell-phone-17781721 | `03-man-on-couch-phone` |
+| a-woman-video-recording-a-makeup-application-tutorial-8371258 | `04-makeup-tutorial-recording` |
+| woman-setting-up-her-smartphone-and-ring-light-9384669 | `05-smartphone-ring-light` |
+| a-man-doing-an-online-selling-6595465 | `06-online-selling` |
+| a-man-explaining-on-his-vlog-6332572 | `07-vlog-explaining` |
+| capturing-moments-with-professional-camera-setup-35285878 | `08-professional-camera-setup` |
+| professional-video-shoot-with-child-in-santa-costume-29620281 | `09-professional-video-shoot` |
+
+`woman-scrolling-social-media-10238038` was not used: Pexels served it behind
+a bot check, which was not worked around.
+
+**Adding or swapping a clip:** drop a short, compressed, audio-free video into
+`public/hero/`. It is picked up automatically as a 16:9 tile. To give it its
+true shape (portrait, square), add `{ "src", "poster", "w", "h" }` for it to
+`public/hero/clips.json`. With the folder empty the hero falls back to
+animated placeholder tiles. Videos play only while the hero is on screen, and
+not at all with reduced motion on.
+
+---
+
 ## Solutions architecture
 
 Nine solutions in three parent categories. **`solutionCategories` in
 `content/site.ts` is the single source** — the Solutions page, the homepage
 index and the contact form's service options all derive from it, so the order,
-numbering (01–09, continuous across categories) and photographs can't drift
+numbering (01–08, continuous across categories) and photographs can't drift
 apart.
 
 | Category | Services, in display order |
 | --- | --- |
 | 01 Growth & Marketing | 01 Social Media Optimization · 02 Performance Marketing · 03 Influencer Marketing |
 | 02 Industry Specializations | 04 Manufacturing Marketing · 05 Deep Tech Marketing · 06 Solar & Renewable Energy Marketing |
-| 03 Creative & Digital Solutions | 07 Video & Creative Production · 08 Website Development · 09 Marketing, PR & Digital |
+| 03 Creative & Digital Solutions | 07 Website Development · 08 Marketing, PR & Digital |
 
 - **Solutions page**: a category jump menu under the headline; then for each
   category a dark band (number, title, introduction, and an index linking down
   to each of its services) followed by that category's three service sections.
-- **Homepage index**: the same nine in the same order, with each category's
+- **Homepage index**: the same eight in the same order, with each category's
   title and introduction above its rows; the sticky photo card names the
   category of whatever row is active.
 - **Photos belong to the service, not the list position.** Each solution
@@ -183,11 +224,11 @@ apart.
 **Content that needs your attention before publishing**
 
 - The approved PDF only contains six services. **Solar & Renewable Energy
-  Marketing, Video & Creative Production and Marketing, PR & Digital come from
+  Marketing and Marketing, PR & Digital come from
   the solutions-architecture brief** (full descriptions verbatim; the homepage
   one-liners are condensed from them). Category titles and introductions are
   also the brief's. Reconcile all of it with the content document.
-- The three new services have **no dedicated photograph** yet and use the
+- The two new services have **no dedicated photograph** yet and use the
   generic `/solutions/default.jpg`. Add a file to `public/solutions/` and set
   `image` on that service in `content/site.ts` — one line each.
 
@@ -213,12 +254,6 @@ asked. The full list:
   mobile). Every other glass button on the site keeps its original
   `rounded-[10px]` — this was scoped to the one persistent chrome button, not
   every CTA that happens to point at `/contact`.
-- **Founders Note** — new homepage section, Solutions → Founders Note → Work.
-  Teases the existing approved "A Note, Directly From Us" copy and signature
-  (`whoWeAre.note[0]` + `whoWeAre.signature`, reused verbatim, not duplicated
-  as a new content entry) with a "Read The Full Note" link through to Who We
-  Are — the same teaser/full-page pattern every other homepage section
-  already uses.
 - **Solutions page**: each of the six titles turns brand blue on hovering its
   section (`group-hover/solution:text-brand`); each solution now has a visual
   icon.

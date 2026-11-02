@@ -22,7 +22,7 @@ export type Client = ClientBrand;
 function Caption({ client }: { client: Client }) {
   if (!client.logo) return null;
   return (
-    <span className="relative mt-4 block max-w-[16rem] text-center font-display text-[0.7rem] font-semibold uppercase leading-snug tracking-[0.16em] text-grey transition-colors duration-[650ms] ease-brand group-hover:text-brand">
+    <span className="relative mt-4 block max-w-[16rem] text-center font-display text-[0.7rem] font-medium uppercase leading-snug tracking-[0.16em] text-grey transition-colors duration-[650ms] ease-brand group-hover:text-brand">
       {client.name}
     </span>
   );

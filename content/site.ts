@@ -7,7 +7,7 @@
  * Do not add claims, statistics, clients, case studies, pricing or services
  * that are not in that document.
  *
- * ONE EXCEPTION: three of the nine solutions and the three solution-category
+ * ONE EXCEPTION: two of the eight solutions and the three solution-category
  * titles/introductions come from the solutions-architecture brief, not the
  * PDF — see the note above `solutionCategories`. If copy needs to change, change it here —
  * components read from this file and never hardcode copy.
@@ -49,8 +49,23 @@ export const opening = {
   attribution: "David Ogilvy",
 } as const;
 
+/**
+ * HERO - client-supplied copy (not in the original content PDF). The three
+ * figures are the client's own claims; keep them accurate and current.
+ * `subheadline` is no longer shown in the hero but still feeds the page's
+ * search/social description (see app/layout.tsx).
+ */
 export const hero = {
-  headline: "Hi, we're Corn & Cheese Media.",
+  /** The small brand line above the big headline. */
+  headline: "We're Corn & Cheese Media.",
+  title: "We are Content Makers.",
+  tagline: "We know how to make content that works.",
+  body: "From building original content IPs to creating AI-powered videos and editing content at scale, we bring everything your brand needs to create, produce and grow video content, all under one roof.",
+  stats: [
+    { value: "5+", unit: "Years", label: "Of Content Experience" },
+    { value: "500+", unit: "Videos", label: "Produced in a Month" },
+    { value: "500M+", unit: "Views", label: "In a Month" },
+  ],
   subheadline:
     "We use data, not just trends, to build better marketing. By combining consumer insights, creative thinking, and performance-driven execution, we help manufacturing, deep tech, and ambitious businesses grow across India and globe.",
   cta: { label: "Start With The Truth", href: "/what-we-do" },
@@ -78,13 +93,13 @@ export const whoWeAreTeaser = {
  * Nine solutions in three parent categories. The categories are groupings,
  * not services: they carry a title and an introduction, and own an ordered
  * list of the services beneath them. Order here IS the display order, and the
- * big numbers 01-09 run continuously across the categories.
+ * big numbers 01-08 run continuously across the categories.
  *
  * COPY PROVENANCE
  *   - The first six solutions (social, influencer, performance, website,
  *     manufacturing, deep tech) keep their approved PDF copy untouched.
- *   - Solar & Renewable Energy Marketing, Video & Creative Production and
- *     Marketing, PR & Digital are NOT in the PDF. Their title, body and line
+ *   - Solar & Renewable Energy Marketing and Marketing, PR & Digital are NOT
+ *     in the PDF. Their title, body and line
  *     come from the solutions-architecture brief (body verbatim; `line` is a
  *     condensed one-liner of that same body for the homepage index). Reconcile
  *     them with the content document before publishing.
@@ -197,14 +212,6 @@ export const solutionCategories: readonly SolutionCategory[] = [
     items: [
       {
         number: "07",
-        slug: "video-creative-production",
-        title: "Video & Creative Production",
-        line: "End-to-end production, from concept and shoots to ad films and edits.",
-        body: "End-to-end production, including concept development, pre-production, on-location shoots, product shoots, ad films, photography, editing, and creative asset development.",
-        image: PLACEHOLDER_IMAGE,
-      },
-      {
-        number: "08",
         slug: "website-development",
         title: "Website Development",
         line: "Fast websites built to convert, not just to inform.",
@@ -212,7 +219,7 @@ export const solutionCategories: readonly SolutionCategory[] = [
         image: "/solutions/website.jpg",
       },
       {
-        number: "09",
+        number: "08",
         slug: "marketing-pr-digital",
         title: "Marketing, PR & Digital",
         line: "Brand communications, public relations and media outreach.",
@@ -227,7 +234,7 @@ export const solutionsTeaser = {
   kicker: "Solutions",
   headline: "One team for everything your brand needs.",
   cta: { label: "Explore Solutions", href: "/solutions" },
-  /** The same nine services in the same order, each tagged with its parent category. */
+  /** The same eight services in the same order, each tagged with its parent category. */
   items: solutionCategories.flatMap((category) =>
     category.items.map((item) => ({
       number: item.number,
@@ -249,6 +256,18 @@ export const solutionsTeaser = {
 export const workTeaser = {
   kicker: "Work",
   headline: "Brands who trusted us with the truth.",
+} as const;
+
+/** The platform strip under the homepage Solutions cards. Marks live in /public/platforms. */
+export const platforms = {
+  headline: "Platforms and partners we work across.",
+  items: [
+    { name: "Google AI Search", logo: "/platforms/google.svg" },
+    { name: "ChatGPT", logo: "/platforms/openai.svg" },
+    { name: "Meta", logo: "/platforms/meta.svg" },
+    { name: "Gemini", logo: "/platforms/googlegemini.svg" },
+    { name: "Claude", logo: "/platforms/claude.svg" },
+  ],
 } as const;
 
 export const closing = {
@@ -324,17 +343,6 @@ export const whoWeAre = {
     "AI gives us the speed to do this without the old cost or timeline. It has never been an excuse to skip the thinking.",
   ],
   signature: "The Founding Team, Corn & Cheese Media",
-} as const;
-
-/**
- * HOMEPAGE FOUNDERS NOTE — copy supplied directly by the client. Separate from
- * the longer "A Note, Directly From Us" on the Who We Are page, which is the
- * approved PDF copy and is unchanged.
- */
-export const foundersNote = {
-  kicker: "Founders Note",
-  body: "We started Corn & Cheese Media to bridge the gap between knowing what a business needs and making it happen. By combining data, advertising, and technology under one roof, we help businesses turn sharper insights into stronger marketing and measurable growth.",
-  cta: { label: "Read The Full Note", href: "/who-we-are" },
 } as const;
 
 /* ------------------------------------------------------------------ */

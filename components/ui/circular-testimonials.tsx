@@ -218,11 +218,11 @@ export function CircularTestimonials({
                   <span className="kicker">{String(index + 1).padStart(2, "0")}</span>
                   <span
                     aria-hidden="true"
-                    className="font-display text-[5.5rem] font-semibold leading-none tracking-tightest text-brand/15"
+                    className="font-display text-[5.5rem] font-medium leading-none tracking-tightest text-brand/15"
                   >
                     {initials(testimonial.name) || "CC"}
                   </span>
-                  <span className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-grey">
+                  <span className="font-display text-[0.7rem] font-medium uppercase tracking-[0.2em] text-grey">
                     {testimonial.name}
                   </span>
                 </div>
@@ -241,14 +241,14 @@ export function CircularTestimonials({
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
             >
-              <h3 className="font-display text-[1.5rem] font-semibold tracking-tightest text-ink">
+              <h3 className="font-display text-[1.5rem] font-medium tracking-tightest text-white">
                 {active.name}
               </h3>
               <p className="mt-1 font-body text-[0.925rem] text-grey">
                 {active.designation}
               </p>
 
-              <p className="mt-8 font-body text-[1.0625rem] leading-[1.75] text-ink/80 md:text-[1.15rem]">
+              <p className="mt-8 font-body text-[1.0625rem] leading-[1.75] text-white/80 md:text-[1.15rem]">
                 {active.quote.split(" ").map((word, i) => (
                   <motion.span
                     key={`${activeIndex}-${i}`}
@@ -270,7 +270,7 @@ export function CircularTestimonials({
               onClick={handlePrev}
               aria-label="Previous testimonial"
               data-cursor="hover"
-              className="flex h-[2.7rem] w-[2.7rem] items-center justify-center rounded-full border border-line bg-white text-ink transition-[background-color,color,border-color,transform] duration-400 ease-brand hover:-translate-x-0.5 hover:border-brand hover:bg-brand hover:text-white"
+              className="flex h-[2.7rem] w-[2.7rem] items-center justify-center rounded-full border border-line bg-transparent text-white transition-[background-color,color,border-color,transform] duration-400 ease-brand hover:-translate-x-0.5 hover:border-brand hover:bg-brand hover:text-white"
             >
               <FaArrowLeft size={16} aria-hidden="true" />
             </button>
@@ -279,18 +279,18 @@ export function CircularTestimonials({
               onClick={handleNext}
               aria-label="Next testimonial"
               data-cursor="hover"
-              className="flex h-[2.7rem] w-[2.7rem] items-center justify-center rounded-full border border-line bg-white text-ink transition-[background-color,color,border-color,transform] duration-400 ease-brand hover:translate-x-0.5 hover:border-brand hover:bg-brand hover:text-white"
+              className="flex h-[2.7rem] w-[2.7rem] items-center justify-center rounded-full border border-line bg-transparent text-white transition-[background-color,color,border-color,transform] duration-400 ease-brand hover:translate-x-0.5 hover:border-brand hover:bg-brand hover:text-white"
             >
               <FaArrowRight size={16} aria-hidden="true" />
             </button>
 
-            <span className="ml-2 font-display text-[0.75rem] font-semibold tracking-[0.16em] text-grey">
+            <span className="ml-2 font-display text-[0.75rem] font-medium tracking-[0.16em] text-grey">
               <motion.span
                 key={activeIndex}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, ease: EASE }}
-                className="text-ink"
+                className="text-white"
               >
                 {String(activeIndex + 1).padStart(2, "0")}
               </motion.span>

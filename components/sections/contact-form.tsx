@@ -51,7 +51,7 @@ const FIELDS: Field[] = [
 
 const inputClass =
   "peer w-full border-0 border-b border-line bg-transparent pb-3 pt-2 font-body text-[1.0625rem] " +
-  "text-ink outline-none transition-colors duration-400 ease-brand placeholder:text-line " +
+  "text-white outline-none transition-colors duration-400 ease-brand placeholder:text-grey/50 " +
   "focus:border-brand hover:border-grey";
 
 // ─── server-side field error shape ────────────────────────────────────────────
@@ -137,11 +137,11 @@ export function ContactForm() {
   if (submitted) {
     return (
       <div className="w-full py-8">
-        <p className="mb-3 font-display text-[1.25rem] font-semibold tracking-tight text-ink">
+        <p className="mb-3 font-display text-[1.25rem] font-medium tracking-tight text-white">
           Message received — thank you!
         </p>
         <p className="font-body text-[1rem] text-grey">
-          We&apos;ll get back to you at <span className="text-ink">{contact.email}</span> shortly.
+          We&apos;ll get back to you at <span className="text-white">{contact.email}</span> shortly.
         </p>
         <button
           onClick={() => setSubmitted(false)}
@@ -172,7 +172,7 @@ export function ContactForm() {
           <div key={field.name} className={field.name === "link" ? "sm:col-span-2" : undefined}>
             <label
               htmlFor={field.name}
-              className="mb-2 block font-display text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-grey"
+              className="mb-2 block font-display text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-grey"
             >
               {field.label}
               {field.required ? <span className="ml-1 text-brand">*</span> : null}
@@ -201,7 +201,7 @@ export function ContactForm() {
 
       {/* Services interested in */}
       <fieldset className="mt-12">
-        <legend className="mb-5 font-display text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-grey">
+        <legend className="mb-5 font-display text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-grey">
           Services interested in
         </legend>
         <div className="flex flex-wrap gap-2.5">
@@ -215,7 +215,7 @@ export function ContactForm() {
                   "cursor-pointer select-none rounded-[2px] border px-4 py-2.5 font-body text-[0.875rem] transition-[background-color,border-color,color] duration-400 ease-brand",
                   selected
                     ? "border-brand bg-brand text-white"
-                    : "border-line bg-white text-grey hover:border-grey hover:text-ink",
+                    : "border-line bg-transparent text-grey hover:border-grey hover:text-white",
                   submitting && "pointer-events-none opacity-60",
                 )}
               >
@@ -237,7 +237,7 @@ export function ContactForm() {
       <div className="mt-12">
         <label
           htmlFor="message"
-          className="mb-2 block font-display text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-grey"
+          className="mb-2 block font-display text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-grey"
         >
           Message<span className="ml-1 text-brand">*</span>
         </label>

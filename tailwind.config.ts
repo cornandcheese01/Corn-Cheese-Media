@@ -14,24 +14,26 @@ const config: Config = {
         ink: "#0A0A0A",
         brand: {
           DEFAULT: "#1677FF",
-          soft: "#EAF2FF",
+          soft: "#0B1A33",
         },
-        offwhite: "#F7F8FA",
-        grey: "#5F6368",
-        line: "#E5E7EB",
+        offwhite: "#0F1115",
+        grey: "#A3AAB5",
+        line: "#252932",
         // The Corn/Cheese concept split, reserved for the two words when they
         // are specifically called out as the brand's two halves (Who We Are's
         // Corn/Cheese explainer). Distinct from `brand`, which stays the
         // site's one general accent/interactive colour everywhere else.
         corn: "#4FADFF",
-        cheese: "#0B3D91",
+        cheese: "#3B74EA",
       },
       fontFamily: {
-        display: ["var(--font-montserrat)", "system-ui", "sans-serif"],
-        body: ["var(--font-raleway)", "system-ui", "sans-serif"],
+        display: ["var(--font-grotesk)", "system-ui", "sans-serif"],
+        body: ["var(--font-inter)", "system-ui", "sans-serif"],
+        grotesk: ["var(--font-grotesk)", "system-ui", "sans-serif"],
+        inter: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       letterSpacing: {
-        tightest: "-0.045em",
+        tightest: "-0.035em",
       },
       transitionTimingFunction: {
         // The single easing curve the whole site animates on.

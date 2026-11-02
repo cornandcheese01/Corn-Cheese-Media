@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Raleway } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 
 import { Cursor } from "@/components/layout/cursor";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -9,20 +9,19 @@ import { hero, site } from "@/content/site";
 
 import "./globals.css";
 
-const montserrat = Montserrat({
+// One pairing for the whole site, taken from the reference the client
+// pointed at: Space Grotesk for headlines and figures, Inter for text.
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  // Italic faces are loaded for real (not browser-synthesised oblique) —
-  // the navigation is set in italic + bold.
-  style: ["normal", "italic"],
-  variable: "--font-montserrat",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-grotesk",
   display: "swap",
 });
 
-const raleway = Raleway({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-raleway",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -49,7 +48,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${raleway.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body>
         <SmoothScroll>
           <Cursor />

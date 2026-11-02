@@ -17,7 +17,7 @@ export type ClientBrand = {
  * logos are usually square canvases with the mark centred inside generous
  * padding - a short, wide box would shrink them to nothing. Logos on a white
  * background use `mix-blend-multiply`, which drops the white so they sit
- * cleanly on the tinted sections; `shape: "circle"` is for logos that carry a
+ * cleanly on their white plate; `shape: "circle"` is for logos that carry a
  * coloured background of their own.
  *
  * Full colour (these are people's brand marks), lifting slightly on hover of
@@ -37,7 +37,7 @@ export function ClientLogo({
     return (
       <span
         className={cn(
-          "text-center font-display font-semibold uppercase leading-snug text-grey transition-colors duration-[650ms] ease-brand group-hover:text-brand",
+          "text-center font-display font-medium uppercase leading-snug text-grey transition-colors duration-[650ms] ease-brand group-hover:text-brand",
           size === "sm"
             ? "text-[0.8rem] tracking-[0.13em]"
             : "text-[clamp(1rem,1.6vw,1.35rem)] tracking-[0.14em]",
@@ -54,9 +54,10 @@ export function ClientLogo({
   return (
     <span
       className={cn(
-        "relative block",
+        "relative isolate block",
         size === "sm" ? "h-28 w-28" : "h-40 w-40",
-        circle && "overflow-hidden rounded-full",
+        // The site is dark and most supplied logos are dark-on-white, so each one sits on a white plate.
+        circle ? "overflow-hidden rounded-full" : "overflow-hidden rounded-[16px] bg-white",
         className,
       )}
     >

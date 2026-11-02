@@ -21,7 +21,7 @@ export default function WhoWeArePage() {
         headline={"Why we're called\nCorn & Cheese\nMedia."}
         tint
         visual={
-          <StrategyMotif className="h-auto w-full max-w-md text-ink opacity-[0.07]" />
+          <StrategyMotif className="h-auto w-full max-w-md text-white opacity-[0.07]" />
         }
       />
 
@@ -63,7 +63,7 @@ export default function WhoWeArePage() {
           </div>
 
           <Reveal delay={0.1} className="mt-24 md:mt-32">
-            <p className="mx-auto max-w-4xl text-center font-display text-[clamp(1.35rem,2.6vw,2.3rem)] font-semibold leading-[1.3] tracking-tightest text-ink">
+            <p className="mx-auto max-w-4xl text-center font-display text-[clamp(1.35rem,2.6vw,2.3rem)] font-medium leading-[1.3] tracking-tightest text-white">
               {whoWeAre.fusion}
             </p>
           </Reveal>

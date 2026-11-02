@@ -45,7 +45,7 @@ export default function ContactPage() {
                   {details.map((detail, i) => (
                     <Reveal key={detail.label} delay={i * 0.07} amount={0.1}>
                       <dt className="kicker mb-2 !text-white/70">{detail.label}</dt>
-                      <dd className="font-display text-[1.0625rem] font-semibold tracking-tight text-white">
+                      <dd className="font-display text-[1.0625rem] font-medium tracking-tight text-white">
                         {detail.href ? (
                           <a
                             href={detail.href}

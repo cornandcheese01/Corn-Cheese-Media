@@ -102,14 +102,14 @@ export function Cursor() {
           width: expanded ? 46 : 26,
           height: expanded ? 46 : 26,
           opacity: visible ? 1 : 0,
-          border: `1px solid ${expanded ? "rgba(22,119,255,0.9)" : "rgba(10,10,10,0.28)"}`,
+          border: `1px solid ${expanded ? "rgba(22,119,255,0.9)" : "rgba(255,255,255,0.4)"}`,
           backgroundColor: expanded ? "rgba(22,119,255,0.14)" : "transparent",
           boxShadow: expanded ? "0 0 26px 2px rgba(22,119,255,0.28)" : "none",
           backdropFilter: expanded ? "blur(2px)" : undefined,
         }}
       >
         <span
-          className="absolute inset-0 flex items-center justify-center text-[13px] font-semibold leading-none text-brand transition-[opacity,transform] duration-[380ms] ease-brand"
+          className="absolute inset-0 flex items-center justify-center text-[13px] font-medium leading-none text-brand transition-[opacity,transform] duration-[380ms] ease-brand"
           style={{
             opacity: state === "link" ? 1 : 0,
             transform: state === "link" ? "translateX(0)" : "translateX(-4px)",
@@ -126,7 +126,7 @@ export function Cursor() {
           width: expanded ? 0 : 6,
           height: expanded ? 0 : 6,
           opacity: visible ? 1 : 0,
-          backgroundColor: "#0A0A0A",
+          backgroundColor: "#FFFFFF",
         }}
       />
     </div>

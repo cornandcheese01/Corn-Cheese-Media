@@ -33,7 +33,7 @@ export default function WorkPage() {
         <div className="shell">
           <Reveal delay={0.1}>
             <div className="flex flex-col items-start gap-7 md:flex-row md:items-center md:justify-between md:gap-10">
-              <p className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-tightest text-white">
+              <p className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-tightest text-white">
                 {work.ctaLead}
               </p>
               <GlassButton href={work.cta.href} tone="onDark">{work.cta.label}</GlassButton>
