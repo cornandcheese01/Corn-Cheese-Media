@@ -6,3 +6,22 @@ out
 next-env.d.ts
 *.bak.png
 public/mumbai_night_halftone_color.mp4
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Build files
+*.tsbuildinfo
+
+# System files
+.DS_Store
+Thumbs.db
