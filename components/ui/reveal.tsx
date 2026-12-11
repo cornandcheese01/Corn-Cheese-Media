@@ -47,6 +47,7 @@ export function RevealText({
   lineClassName,
   delay = 0,
   lines: linesOverride,
+  id,
 }: {
   text: string;
   as?: "h1" | "h2" | "h3" | "p" | "div" | "span";
@@ -54,13 +55,14 @@ export function RevealText({
   lineClassName?: string;
   delay?: number;
   lines?: ReactNode[];
+  id?: string;
 }) {
   const { ref, inView } = useReveal<HTMLDivElement>(0.25);
   const lines = text.split("\n");
 
   return (
     <div ref={ref}>
-      <Tag className={className}>
+      <Tag id={id} className={className}>
         {lines.map((line, i) => (
           <span key={`${line}-${i}`} className={cn("line-mask", lineClassName)}>
             <motion.span

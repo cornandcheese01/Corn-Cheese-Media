@@ -15,15 +15,19 @@ export function Section({
   className,
   tone = "white",
   id,
+  labelledBy,
 }: {
   children: ReactNode;
   className?: string;
   tone?: "white" | "offwhite" | "tint" | "blue" | "ink";
   id?: string;
+  /** id of the element that names this section, for assistive tech. */
+  labelledBy?: string;
 }) {
   return (
     <section
       id={id}
+      aria-labelledby={labelledBy}
       data-dark-region={tone === "ink" || tone === "blue" ? "" : undefined}
       className={cn(
         "py-24 md:py-32 lg:py-40",

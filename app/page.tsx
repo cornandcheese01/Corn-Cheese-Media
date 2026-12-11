@@ -1,4 +1,5 @@
 import { ClosingCta } from "@/components/sections/closing-cta";
+import { Founder } from "@/components/sections/founder";
 import { Hero } from "@/components/sections/hero";
 import { LogoMarquee } from "@/components/sections/logo-marquee";
 import { ContentProduction, GrowthDigital } from "@/components/sections/home-services";
@@ -23,7 +24,8 @@ import {
  * HOMEPAGE
  * 01 Opening screen · 02 Hero · 03 What We Do · 04 Content & Production ·
  * 05 Growth, Advertising & Digital · 06 Industries We Understand ·
- * 07 Platforms · 08 Work · 09 Testimonials · 10 Who We Are · 11 Closing CTA
+ * 07 Platforms · 08 Work · 09 Testimonials · 10 Who We Are · 11 Founder ·
+ * 12 Closing CTA
  */
 export default function HomePage() {
   // Logos are picked up from /public/brand/clients at build time.
@@ -127,17 +129,27 @@ export default function HomePage() {
                   {whoWeAreTeaser.body}
                 </p>
               </Reveal>
-              <Reveal delay={0.2} className="mt-10">
+              <Reveal delay={0.2} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <GlassButton href={whoWeAreTeaser.cta.href}>
                   {whoWeAreTeaser.cta.label}
                 </GlassButton>
+                <a
+                  href="#founder"
+                  data-cursor="link"
+                  className="font-display text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors duration-300 hover:text-brand"
+                >
+                  Meet the founder &rarr;
+                </a>
               </Reveal>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* 11 — CLOSING CTA ------------------------------------------- */}
+      {/* 11 — FOUNDER -------------------------------------------- */}
+      <Founder />
+
+      {/* 12 — CLOSING CTA ------------------------------------------- */}
       <ClosingCta />
     </>
   );

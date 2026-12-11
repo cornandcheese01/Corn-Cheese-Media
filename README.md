@@ -117,7 +117,7 @@ components/
   layout/             site-header · site-footer · cursor · smooth-scroll
   sections/           hero · hero-reel · home-services
                       service-detail · industries · platforms-strip
-                      work-grid · process-story · testimonials
+                      founder · work-grid · process-story · testimonials
                       closing-cta · contact-form · logo-marquee
 content/              site.ts (page copy) · services.ts (services, categories,
                       industries) · testimonials.ts (placeholders)
