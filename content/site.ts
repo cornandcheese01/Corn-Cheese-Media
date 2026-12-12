@@ -87,52 +87,6 @@ export const whatWeDoTeaser = {
   cta: { label: "See What We Do", href: "/what-we-do" },
 } as const;
 
-/**
- * THE FOUNDER - homepage section between "Who We Are" and the closing CTA.
- * Copy supplied by the founder. `linkedin` is left empty until a URL is
- * given; the LinkedIn link only renders when it is set.
- */
-export const founder = {
-  eyebrow: "The Founder",
-  headline: ["Words are my currency.", "Data is how I spend them."],
-  nameLine: "Amey Sarode, Founder, Corn & Cheese Media",
-  story: [
-    "I spent the first part of my career in two rooms that rarely talk to each other. In one, I was a research analyst at NielsenIQ, reading consumer behaviour in raw data. In the other, I was writing: blogs, social campaigns, print ads, packaging, exhibition stalls, for brands from The Times of India to Meril.",
-    "Corn & Cheese is what happens when you put those two rooms together. We don't guess what your audience wants. We find out, then make the thing they can't scroll past. Two ordinary things, put together the right way.",
-  ],
-  path: [
-    { label: "NielsenIQ", role: "Research" },
-    { label: "The Big Rich Group", role: "Business Strategy" },
-    { label: "Bestow", role: "Copy & Content" },
-    { label: "Corn & Cheese", role: "Founder" },
-  ],
-  proof: [
-    { value: "5+", label: "Years where words meet numbers" },
-    { value: "16+", label: "Brands written for" },
-    { value: "850+", label: "Blogs & social copies shipped" },
-    { value: "3", label: "Degrees: Analytics, Tech, Commerce", caption: "MBA Business Analytics · MCA · B.Com" },
-  ],
-  brands: [
-    "The Times of India",
-    "Meril",
-    "INOX CVA",
-    "Noble University",
-    "UCMAS",
-    "Signature Eyewear",
-    "Clocare",
-    "Ratnam Group",
-  ],
-  quote: "Some people write because they have to. I write because I can't help it.",
-  photo: {
-    src: "/images/founder.jpg",
-    alt: "Amey Sarode, Founder of Corn & Cheese Media",
-  },
-  caption: "Amey Sarode · Founder",
-  cta: { label: "Talk to Amey", href: `https://wa.me/${contact.whatsappHref}` },
-  /** Paste the founder's LinkedIn URL here to show the LinkedIn link. */
-  linkedin: "",
-} as const;
-
 export const whoWeAreTeaser = {
   kicker: "Who We Are",
   headline: "Corn & Cheese Media",
